@@ -1,0 +1,6 @@
+{
+  "name": "TerraRetail AI",
+  "description": "Enterprise AI operating system for retail stores: Computer Vision, Edge AI, Predictive Analytics, Digital Twin & Decision Support (SIH 26179).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

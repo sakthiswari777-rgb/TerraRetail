@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  /* Light mode defaults */
+  html.light body {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    letter-spacing: -0.01em;
+  }
+
+  /* Dark mode defaults */
+  html.dark body {
+    font-family: var(--font-sans);
+    background-color: #090D16;
+    color: #F1F5F9;
+    letter-spacing: -0.01em;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Automatic Rounding Wave Keyframes */
+@keyframes roundingWave {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.95;
+    border-radius: 20%;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  50% {
+    border-radius: 50%;
+  }
+  100% {
+    width: 260px;
+    height: 260px;
+    opacity: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1) rotate(180deg);
+  }
+}
+
+@keyframes roundingWaveDelayed {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.8;
+    border-radius: 30%;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  60% {
+    border-radius: 50%;
+  }
+  100% {
+    width: 340px;
+    height: 340px;
+    opacity: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.animate-rounding-wave {
+  animation: roundingWave 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rounding-wave-delayed {
+  animation: roundingWaveDelayed 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+/* Micro-interaction when an interactive element is clicked */
+.rounding-pulse-active {
+  border-radius: 9999px !important;
+  transform: scale(0.97);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Subtle enterprise grid background */
+.bg-enterprise-subtle {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+html.dark .bg-enterprise-subtle {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* Enterprise glass surfaces */
+.card-enterprise {
+  border-radius: 1rem;
+  transition: all 0.25s ease;
+}
+html.light .card-enterprise {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+html.dark .card-enterprise {
+  background: #0E1424;
+  border: 1px solid #1E293B;
+}
+
+.card-enterprise-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.light .card-enterprise-hover:hover {
+  border-color: #CBD5E1;
+  background: #F8FAFC;
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+}
+html.dark .card-enterprise-hover:hover {
+  border-color: #334155;
+  background: #11182B;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html.light ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #090D16;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+
+
+
